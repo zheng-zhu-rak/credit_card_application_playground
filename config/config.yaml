@@ -255,7 +255,7 @@ registry:
 
 mdd:
   title: "Thin-File Credit Card Application Scorecard (A Card) – Model Development Document"
-  doc_version: "0.1 (draft)"
+  doc_version: "0.2 (draft)"
   template: "docs/templates/<template name>.docx"
   spec: ".assistant/skills/acard-scorecard/references/spec.md"     # adjust to the actual workspace path
   human_inputs: "docs/mdd_inputs.md"
