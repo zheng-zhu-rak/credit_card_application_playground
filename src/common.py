@@ -82,8 +82,13 @@ def table_name(cfg: dict, key: str) -> str:
 
 
 def main_table_name(cfg: dict, key: str) -> str:
-    """Fully qualified main-model table for *key* (the default name), used by the variant guard."""
-    return f"{cfg['databricks']['catalog']}.{cfg['databricks']['schema']}.{DEFAULT_TABLES[key]}"
+    """Fully qualified main-model table for *key*, used by the variant guard and main-vs-variant reads:
+    top-level main_tables.<key>, else databricks.main_tables.<key>, else the default main name (DEFAULT_TABLES)."""
+    if key not in DEFAULT_TABLES:
+        raise KeyError(f"Unknown table key {key!r}; expected one of {sorted(DEFAULT_TABLES)}")
+    main = cfg.get("main_tables") or (cfg.get("databricks") or {}).get("main_tables") or {}
+    name = main.get(key) or DEFAULT_TABLES[key]
+    return f"{cfg['databricks']['catalog']}.{cfg['databricks']['schema']}.{name}"
 
 
 def main_artifacts_path(cfg: dict) -> str:
